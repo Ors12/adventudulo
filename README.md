@@ -1,7 +1,7 @@
 # Advent Üdülő Balatonlelle – weboldal
 
 A Hetednapi Adventista Egyház Üdülő és Konferenciaközpontjának weboldala.
-**Frontend:** Bootstrap 5.3 (közös sablonnal) · **Backend:** Node.js + Express
+**Frontend:** Bootstrap 5.3, Hotelier-stílusú téma (HTML Codex Hotelier template kinézete alapján) · **Backend:** Node.js + Express
 
 ## Indítás
 
@@ -23,6 +23,7 @@ views/
   pages/*.html         az egyes oldalak saját tartalma (csak a navbar és a lábléc közti rész)
 public/
   css/style.css        saját stílusok (a Bootstrap fölött)
+  css/theme-hotelier.css  Hotelier-téma (színek, fejléc, kártyák, lábléc) – utolsóként töltődik
   js/main.js           közös JS: fordító, görgetéses animációk, kapcsolati űrlap
   kepek/  file/        képek, letölthető PDF-ek
 data/messages.json     beérkezett üzenetek (automatikusan jön létre, nincs gitben)

@@ -54,11 +54,21 @@ window.addEventListener('scroll', reveal, { passive: true });
 window.addEventListener('load', reveal);
 document.addEventListener('DOMContentLoaded', reveal);
 
-/* ---------- Navbar árnyék görgetéskor ---------- */
-document.addEventListener('scroll', function () {
-  const nav = document.querySelector('.navbar');
-  if (nav) nav.classList.toggle('navbar-scrolled', window.scrollY > 30);
-}, { passive: true });
+/* ---------- Fejléc összecsukása + "vissza a tetejére" gomb ---------- */
+function onScrollUi() {
+  const header = document.querySelector('.ht-header');
+  if (header) header.classList.toggle('scrolled', window.scrollY > 60);
+  const toTop = document.querySelector('.back-to-top');
+  if (toTop) toTop.classList.toggle('show', window.scrollY > 300);
+}
+document.addEventListener('scroll', onScrollUi, { passive: true });
+document.addEventListener('DOMContentLoaded', onScrollUi);
+document.addEventListener('click', function (e) {
+  if (e.target.closest('.back-to-top')) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
 
 /* ---------- Kapcsolati űrlap → POST /api/contact ---------- */
 document.addEventListener('DOMContentLoaded', function () {

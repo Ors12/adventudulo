@@ -6,46 +6,11 @@ body {
     font-family: 'Segoe UI', sans-serif;
     background-color: #f4f8fb;
     color: #1a1a2e;
-    padding-top: 90px;
 }
 
 .section-title {
     font-weight: 700;
     margin-bottom: 2rem;
-}
-
-/* =========================
-   NAVBAR
-========================= */
-
-.navbar {
-    background: white !important;
-    box-shadow: 0 4px 25px rgba(0,0,0,0.08);
-    transition: 0.3s ease;
-     position: fixed;
-    width: 100%;
-    top: 0;
-    z-index: 9999;
-}
-
-.navbar-logo {
-    height: 38px;
-    width: auto;
-}
-
-.navbar .nav-link {
-    color: #1a1a2e !important;
-    font-weight: 500;
-}
-
-.navbar .nav-link:hover {
-    color: #00a6c7 !important;
-}
-
-.navbar .dropdown-menu {
-    border-radius: 12px;
-    border: none;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
 }
 
 /* =========================
@@ -188,10 +153,6 @@ footer {
 
 @media (max-width: 768px) {
 
-    body {
-        padding-top: 80px;
-    }
-
     .hero h1 {
         font-size: 1.8rem;
     }
@@ -219,31 +180,6 @@ footer {
     color: #00a6c7;
     font-weight: 600;
 }
-/* ===== FORDÍTÓ GOMBOK ===== */
-
-.translate-buttons {
-    position: fixed;
-    top: 100px;
-    right: 20px;
-    z-index: 9999;
-}
-
-.translate-buttons button {
-    margin-left: 8px;
-    padding: 6px 12px;
-    border-radius: 6px;
-    border: 1px solid #ddd;
-    background: white;
-    cursor: pointer;
-    font-weight: 600;
-    transition: 0.3s ease;
-}
-
-.translate-buttons button:hover {
-    background: #00a6c7;
-    color: white;
-}
-
 .goog-te-banner-frame.skiptranslate {
     display: none !important;
 }
@@ -541,56 +477,6 @@ opacity:1;
 transform:scale(1) translateY(0);
 
 }
-/* NYELV DROPDOWN */
-
-.language-dropdown{
-
-position:absolute;
-right:20px;
-top:90px;
-z-index:9999;
-
-}
-
-.lang-btn{
-
-background:#1b5e20;
-color:white;
-border:none;
-padding:6px 12px;
-border-radius:6px;
-cursor:pointer;
-
-}
-
-.language-menu{
-
-display:none;
-background:white;
-border-radius:8px;
-box-shadow:0 10px 25px rgba(0,0,0,0.2);
-margin-top:5px;
-
-}
-
-.language-menu div{
-
-padding:8px 14px;
-cursor:pointer;
-
-}
-
-.language-menu div:hover{
-
-background:#f2f2f2;
-
-}
-
-.language-dropdown:hover .language-menu{
-
-display:block;
-
-}
 /*galléria.html szallas címek*/
 
 .gallery-item{
@@ -642,56 +528,4 @@ display:block;
 width:100%;
 height:auto;
 display:block;
-}
-
-
-
-
-
-
-
-/* =========================================================
-   KÖZÖS SABLON (navbar, nyelvválasztó, lábléc) – Node.js verzió
-   ========================================================= */
-
-.navbar.navbar-scrolled {
-    box-shadow: 0 6px 30px rgba(0,0,0,0.14);
-}
-
-.navbar .nav-link.active,
-.navbar .dropdown-item.active,
-.navbar .dropdown-item:active {
-    color: #00a6c7 !important;
-    background: transparent;
-    font-weight: 600;
-}
-
-.navbar .nav-link.btn-highlight {
-    color: white !important;
-}
-
-/* a nyelvválasztó most Bootstrap dropdown a menüben */
-.navbar .lang-btn {
-    background: #1b5e20;
-    color: white;
-    border-radius: 6px;
-}
-.navbar .lang-btn:hover,
-.navbar .lang-btn.show {
-    background: #2e7d32;
-    color: white;
-}
-
-/* Google fordító felső sávjának elrejtése */
-.skiptranslate iframe,
-.goog-te-banner-frame {
-    display: none !important;
-}
-
-/* lábléc */
-.site-footer {
-    background: #111827;
-}
-.site-footer a:hover {
-    color: #00d2ff !important;
 }

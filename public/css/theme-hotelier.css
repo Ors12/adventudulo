@@ -1,0 +1,676 @@
+/* =========================================================
+   Hotelier-stílusú téma (HTML Codex "Hotelier" Bootstrap 5
+   template kinézete alapján) – Advent Üdülő
+   Utolsóként töltődik be, így felülírja a style.css-t és az
+   oldalankénti <style> blokkokat.
+   ========================================================= */
+
+:root {
+    --ht-primary: #FEA116;
+    --ht-primary-dark: #e08a00;
+    --ht-dark: #0F172B;
+    --ht-light: #F1F8FF;
+    --ht-text: #666565;
+    --bs-primary: #FEA116;
+    --bs-primary-rgb: 254, 161, 22;
+    --bs-dark: #0F172B;
+    --bs-dark-rgb: 15, 23, 43;
+    --bs-link-color: #FEA116;
+    --bs-link-color-rgb: 254, 161, 22;
+    --bs-link-hover-color: #e08a00;
+    --bs-body-font-family: 'Heebo', sans-serif;
+}
+
+body {
+    font-family: 'Heebo', sans-serif;
+    color: var(--ht-text);
+    background: #fff;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.display-1, .display-2, .display-3, .display-4, .display-5 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: var(--ht-dark);
+}
+
+a { color: var(--ht-primary); }
+a:hover { color: var(--ht-primary-dark); }
+
+.text-primary { color: var(--ht-primary) !important; }
+.bg-primary { background-color: var(--ht-primary) !important; }
+.bg-dark { background-color: var(--ht-dark) !important; }
+.text-dark { color: var(--ht-dark) !important; }
+.border-primary { border-color: var(--ht-primary) !important; }
+
+/* ---------- Gombok ---------- */
+.btn {
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    border-radius: 2px;
+    transition: .5s;
+}
+
+.btn-primary,
+.btn-highlight {
+    color: #fff !important;
+    background: var(--ht-primary) !important;
+    border: 1px solid var(--ht-primary) !important;
+    border-radius: 2px !important;
+    box-shadow: none;
+    padding: 12px 30px;
+}
+.btn-primary:hover,
+.btn-highlight:hover {
+    background: var(--ht-primary-dark) !important;
+    border-color: var(--ht-primary-dark) !important;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-dark {
+    background: var(--ht-dark);
+    border-color: var(--ht-dark);
+}
+
+.btn-outline-light:hover { color: var(--ht-primary); }
+
+.btn-square, .btn-sm-square, .btn-lg-square {
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: normal;
+}
+.btn-square { width: 38px; height: 38px; }
+.btn-sm-square { width: 32px; height: 32px; }
+.btn-lg-square { width: 48px; height: 48px; }
+
+/* ---------- Fejléc: felső sáv + sötét navbar ---------- */
+.ht-header {
+    z-index: 1030;
+}
+
+.ht-brand {
+    background: var(--ht-dark);
+    text-decoration: none;
+    gap: 12px;
+}
+.ht-brand img { height: 46px; width: auto; }
+.ht-brand .ht-brand-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.45rem;
+    color: var(--ht-primary);
+    text-transform: uppercase;
+    line-height: 1;
+    letter-spacing: 1px;
+}
+.ht-brand .ht-brand-sub {
+    font-size: .72rem;
+    color: rgba(255,255,255,.65);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.ht-topbar {
+    background: #fff;
+    min-height: 45px;
+    overflow: hidden;
+    max-height: 60px;
+    transition: max-height .35s ease, opacity .35s ease;
+}
+.ht-topbar a { color: var(--ht-text); text-decoration: none; }
+.ht-topbar a:hover { color: var(--ht-primary); }
+.ht-topbar i { color: var(--ht-primary); }
+
+.ht-header.scrolled .ht-topbar {
+    max-height: 0;
+    min-height: 0;
+    opacity: 0;
+}
+.ht-header.scrolled { box-shadow: 0 6px 25px rgba(0,0,0,.25); }
+
+.ht-navbar.navbar { background: var(--ht-dark) !important; }
+
+.ht-navbar .navbar-nav .nav-link {
+    margin-right: 20px;
+    padding: 22px 0;
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    outline: none;
+}
+.ht-navbar .navbar-nav .nav-link:hover,
+.ht-navbar .navbar-nav .nav-link.active {
+    color: var(--ht-primary);
+}
+
+.ht-navbar .dropdown-toggle::after {
+    border: none;
+    content: "\F282";
+    font-family: "bootstrap-icons";
+    font-size: 10px;
+    vertical-align: middle;
+    margin-left: 6px;
+}
+
+.ht-navbar .dropdown-menu {
+    border: none;
+    border-radius: 0;
+    margin-top: 0;
+    padding: 0;
+    box-shadow: 0 10px 25px rgba(0,0,0,.15);
+}
+.ht-navbar .dropdown-item {
+    padding: 9px 20px;
+    font-size: 14px;
+    color: var(--ht-dark);
+    border-bottom: 1px solid rgba(15,23,43,.06);
+}
+.ht-navbar .dropdown-item:hover,
+.ht-navbar .dropdown-item.active,
+.ht-navbar .dropdown-item:active {
+    background: var(--ht-primary);
+    color: #fff;
+}
+
+.ht-navbar .lang-btn {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.3);
+    font-size: 13px;
+    text-transform: none;
+    padding: 6px 12px;
+}
+.ht-navbar .lang-btn:hover,
+.ht-navbar .lang-btn.show {
+    border-color: var(--ht-primary);
+    color: var(--ht-primary);
+}
+
+@media (min-width: 1200px) {
+    .ht-navbar .nav-item .dropdown-menu {
+        display: block;
+        visibility: hidden;
+        top: 100%;
+        opacity: 0;
+        transform: rotateX(-75deg);
+        transform-origin: 0 0;
+        transition: .4s;
+    }
+    .ht-navbar .nav-item:hover > .dropdown-menu,
+    .ht-navbar .nav-item .dropdown-menu.show {
+        visibility: visible;
+        transform: rotateX(0deg);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .ht-navbar .navbar-nav .nav-link {
+        margin-right: 0;
+        padding: 10px 0;
+    }
+    .ht-navbar .navbar-nav {
+        border-top: 1px solid rgba(255,255,255,.15);
+        margin-top: 10px;
+    }
+}
+
+/* ---------- Szekciócímek: — CÍMKE — ---------- */
+.ht-subtitle {
+    position: relative;
+    display: inline-block;
+    align-self: flex-start;
+    width: fit-content;
+    font-family: 'Montserrat', sans-serif;
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--ht-primary) !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.ht-subtitle::before,
+.ht-subtitle::after {
+    position: absolute;
+    content: "";
+    width: 45px;
+    height: 2px;
+    top: 50%;
+    margin-top: -1px;
+    background: var(--ht-primary);
+}
+.ht-subtitle::before { right: -55px; }
+.ht-subtitle.text-center::after,
+.text-center > .ht-subtitle::after { left: -55px; }
+.ht-subtitle.text-start::after { display: none; }
+
+/* a meglévő oldalak nagy címei */
+.section-title {
+    position: relative;
+    padding-bottom: 14px;
+}
+.section-title::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 60px;
+    height: 3px;
+    margin-left: -30px;
+    background: var(--ht-primary);
+}
+
+/* ---------- Oldalfejléc (aloldalak hero-ja) ---------- */
+.hero,
+.hero-small,
+.blog-hero {
+    position: relative;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 0 !important;
+    padding: 110px 20px 90px !important;
+    margin: 0 0 3rem !important;
+    max-width: none !important;
+    background: url("/kepek/61cxjNR6xkS.jpg") center center / cover no-repeat;
+    text-align: center;
+}
+.hero::before,
+.hero-small::before,
+.blog-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 43, .72) !important;
+}
+.hero > *,
+.hero-small > *,
+.blog-hero > * {
+    position: relative;
+    z-index: 2;
+}
+.hero h1,
+.hero-small h1,
+.blog-hero h1 {
+    color: #fff !important;
+    font-size: calc(1.8rem + 2vw);
+    text-transform: uppercase;
+    text-shadow: none;
+    margin-bottom: .75rem;
+}
+.hero p,
+.hero-small p {
+    color: rgba(255,255,255,.85) !important;
+    text-shadow: none;
+}
+
+.ht-breadcrumb .breadcrumb {
+    justify-content: center;
+    margin: 0;
+}
+.ht-breadcrumb .breadcrumb-item,
+.ht-breadcrumb .breadcrumb-item a {
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: .9rem;
+    text-decoration: none;
+}
+.ht-breadcrumb .breadcrumb-item a:hover { color: var(--ht-primary); }
+.ht-breadcrumb .breadcrumb-item.active { color: var(--ht-primary); }
+.ht-breadcrumb .breadcrumb-item + .breadcrumb-item::before { color: rgba(255,255,255,.5); }
+
+/* ---------- Kezdőlap: karuszel ---------- */
+.ht-carousel .carousel-item { height: 82vh; min-height: 480px; }
+.ht-carousel .carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.ht-carousel .carousel-caption {
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 43, .7);
+    z-index: 1;
+    padding: 0 1rem;
+}
+.ht-carousel .carousel-caption h6 {
+    color: #fff;
+    letter-spacing: 3px;
+}
+.ht-carousel .carousel-caption h1 { color: #fff; }
+.ht-carousel .carousel-control-prev,
+.ht-carousel .carousel-control-next { width: 10%; z-index: 2; }
+.ht-carousel .carousel-control-prev-icon,
+.ht-carousel .carousel-control-next-icon {
+    width: 3rem;
+    height: 3rem;
+    background-color: var(--ht-primary);
+    border: 10px solid var(--ht-primary);
+}
+@media (max-width: 768px) {
+    .ht-carousel .carousel-item { height: 75vh; }
+    .ht-carousel .carousel-control-prev,
+    .ht-carousel .carousel-control-next { display: none; }
+    .ht-carousel .display-3 { font-size: 2.1rem; }
+}
+.text-center > .ht-subtitle { align-self: center; }
+@media (min-width: 1200px) and (max-width: 1299.98px) {
+    .ht-navbar .navbar-nav .nav-link { margin-right: 14px; font-size: 12.5px; }
+    .ht-navbar .btn-primary { padding-left: 1rem !important; padding-right: 1rem !important; }
+}
+
+/* infósáv a karuszel alatt (a Hotelier foglalósávja helyén) */
+.ht-infobar {
+    position: relative;
+    z-index: 3;
+    margin-top: -45px;
+}
+.ht-infobar .ht-infobar-box {
+    background: #fff;
+    box-shadow: 0 0 45px rgba(0,0,0,.08);
+    padding: 1.5rem;
+}
+.ht-infobar .ht-fact {
+    border: 1px solid rgba(15,23,43,.1);
+    padding: .75rem 1rem;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+.ht-infobar .ht-fact i { color: var(--ht-primary); font-size: 1.4rem; }
+.ht-infobar .ht-fact strong { color: var(--ht-dark); display: block; line-height: 1.2; }
+.ht-infobar .ht-fact span { font-size: .85rem; }
+
+/* ---------- Rólunk blokk ---------- */
+.ht-counter {
+    border: 1px solid rgba(15,23,43,.12);
+    padding: 1.25rem .5rem;
+    text-align: center;
+    height: 100%;
+}
+.ht-counter i { color: var(--ht-primary); font-size: 2rem; }
+.ht-counter h2 { margin: .4rem 0 .2rem; }
+.ht-counter p { margin: 0; font-size: .9rem; }
+
+.ht-about-imgs img {
+    width: 100%;
+    object-fit: cover;
+    box-shadow: 0 0 30px rgba(0,0,0,.08);
+}
+
+/* ---------- Szoba-kártyák ---------- */
+.room-item {
+    background: #fff;
+    box-shadow: 0 0 30px rgba(0,0,0,.08);
+    border-radius: 2px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: .5s;
+}
+.room-item:hover { box-shadow: 0 0 30px rgba(0,0,0,.18); }
+.room-item .room-img {
+    position: relative;
+    overflow: hidden;
+}
+.room-item .room-img img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    transition: .5s;
+}
+.room-item:hover .room-img img { transform: scale(1.06); }
+.room-item .room-badge {
+    position: absolute;
+    left: 1.5rem;
+    bottom: 1rem;
+    background: var(--ht-primary);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: .35rem .9rem;
+    border-radius: 2px;
+}
+.room-item .room-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.room-item .room-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    font-size: .85rem;
+    margin-bottom: .75rem;
+}
+.room-item .room-meta i { color: var(--ht-primary); margin-right: .3rem; }
+.room-item .room-actions { margin-top: auto; }
+.room-item .btn { padding: 8px 18px; font-size: .8rem; }
+
+/* ---------- Szolgáltatás-kártyák (sport) ---------- */
+.service-item {
+    display: block;
+    height: 100%;
+    padding: 2.25rem 1.5rem;
+    background: #fff;
+    box-shadow: 0 0 45px rgba(0,0,0,.07);
+    text-align: center;
+    border-radius: 2px;
+    color: var(--ht-text);
+    text-decoration: none;
+    transition: .5s;
+}
+.service-item .service-icon {
+    margin: 0 auto 1.5rem;
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--ht-primary);
+    font-size: 2rem;
+    transition: .5s;
+}
+.service-item .service-icon > span {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ht-light);
+    border: 6px solid #fff;
+    transition: .5s;
+}
+.service-item h5 { transition: .5s; }
+.service-item:hover {
+    background: var(--ht-primary);
+    color: #fff;
+}
+.service-item:hover h5 { color: #fff; }
+.service-item:hover .service-icon { border-color: #fff; }
+.service-item:hover .service-icon > span { background: #fff; border-color: var(--ht-primary); }
+
+/* ---------- Sötét "videó" sáv a kezdőlapon ---------- */
+.ht-dark-band {
+    background: var(--ht-dark);
+    color: rgba(255,255,255,.75);
+}
+.ht-dark-band h1, .ht-dark-band h2, .ht-dark-band h3 { color: #fff; }
+.ht-dark-band .ht-band-img {
+    min-height: 380px;
+    background-size: cover;
+    background-position: center;
+}
+
+/* ---------- Hírlevél-szerű CTA doboz a lábléc fölött ---------- */
+.ht-cta {
+    position: relative;
+    z-index: 2;
+    margin-bottom: -60px;
+}
+.ht-cta .ht-cta-box {
+    border: 1px solid var(--ht-primary);
+    padding: .4rem;
+    background: #fff;
+    box-shadow: 0 0 45px rgba(0,0,0,.08);
+}
+.ht-cta .ht-cta-inner {
+    border: 1px solid var(--ht-primary);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+}
+
+/* ---------- Kártyák, táblázatok, egyéb meglévő elemek ---------- */
+.card { border-radius: 2px; }
+.table thead,
+.table thead th {
+    background: var(--ht-dark);
+    color: #fff;
+}
+.section-header td { background: var(--ht-dark) !important; }
+.sub-header th { background: var(--ht-light) !important; }
+.badge { background: var(--ht-primary); }
+.featured-room,
+.featured-room td { border-left-color: var(--ht-primary); }
+
+.sport-item:hover,
+.hover-card:hover { box-shadow: 0 0 45px rgba(0,0,0,.12); }
+
+.profile-text h2,
+.signature,
+.chef-text h3,
+.camp-title { color: var(--ht-dark) !important; font-family: 'Montserrat', sans-serif; }
+
+.info-box { border-left-color: var(--ht-primary) !important; background: var(--ht-light) !important; }
+.camp-leader { color: var(--ht-text) !important; }
+.camp-card, .chef-card, .container-box, .pricing-notes, .pricing-table { border-radius: 2px !important; }
+
+.apply-btn,
+.gallery-more button {
+    background: var(--ht-primary) !important;
+    border-radius: 2px !important;
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: .9rem;
+}
+.apply-btn:hover,
+.gallery-more button:hover { background: var(--ht-primary-dark) !important; color: #fff; }
+
+.gallery-filters button {
+    border-radius: 2px !important;
+    background: var(--ht-light) !important;
+    color: var(--ht-dark);
+    text-transform: uppercase;
+    font-size: .85rem;
+}
+.gallery-filters button.active,
+.gallery-filters button:hover {
+    background: var(--ht-primary) !important;
+    color: #fff !important;
+}
+.gallery-item { border-radius: 2px !important; }
+
+.form-control, .form-select { border-radius: 2px; }
+.form-control:focus, .form-select:focus,
+.form-check-input:focus {
+    border-color: var(--ht-primary);
+    box-shadow: 0 0 0 .2rem rgba(254,161,22,.2);
+}
+.form-check-input:checked { background-color: var(--ht-primary); border-color: var(--ht-primary); }
+
+/* ---------- Lábléc ---------- */
+.ht-footer {
+    background: var(--ht-dark);
+    color: rgba(255,255,255,.6);
+    margin-top: 0;
+}
+.ht-footer.has-cta { padding-top: 110px !important; }
+.ht-footer h6 {
+    color: var(--ht-primary);
+    font-size: .95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.ht-footer .ht-footer-brand {
+    background: var(--ht-primary);
+    color: #fff;
+    padding: 1.75rem;
+    height: 100%;
+}
+.ht-footer .ht-footer-brand h4 { color: #fff; text-transform: uppercase; margin-bottom: .75rem; }
+.ht-footer .btn-link {
+    display: block;
+    margin-bottom: 6px;
+    padding: 0;
+    text-align: left;
+    color: rgba(255,255,255,.6);
+    font-size: 15px;
+    font-weight: normal;
+    text-transform: none;
+    letter-spacing: 0;
+    text-decoration: none;
+    transition: .3s;
+}
+.ht-footer .btn-link::before {
+    position: relative;
+    content: "\F285";
+    font-family: "bootstrap-icons";
+    font-size: 11px;
+    margin-right: 10px;
+}
+.ht-footer .btn-link:hover {
+    color: var(--ht-primary);
+    letter-spacing: 1px;
+    box-shadow: none;
+}
+.ht-footer .ht-contact i { color: var(--ht-primary); margin-right: .6rem; }
+.ht-footer .ht-contact a { color: rgba(255,255,255,.6); text-decoration: none; }
+.ht-footer .ht-contact a:hover { color: var(--ht-primary); }
+.ht-footer .copyright {
+    border-top: 1px solid rgba(255,255,255,.1);
+    font-size: 14px;
+}
+.ht-footer .copyright a { color: rgba(255,255,255,.75); text-decoration: none; }
+.ht-footer .copyright a:hover { color: var(--ht-primary); }
+.ht-footer .footer-menu a { margin-right: 15px; padding-right: 15px; border-right: 1px solid rgba(255,255,255,.15); }
+.ht-footer .footer-menu a:last-child { margin-right: 0; padding-right: 0; border-right: none; }
+
+/* ---------- Vissza a tetejére ---------- */
+.back-to-top {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    z-index: 99;
+    display: none;
+}
+.back-to-top.show { display: inline-flex; }
+
+/* a régi oldalszél-behúzás ne vonatkozzon a teljes szélességű sávokra */
+section.ht-full,
+section.hero,
+section.hero-small {
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* sötét hátterű szekciókban fehér címek */
+.bg-dark :is(h1, h2, h3, h4, h5, h6):not(.ht-subtitle),
+.text-white :is(h1, h2, h3, h4, h5, h6):not(.ht-subtitle) {
+    color: #fff;
+}
+.ht-carousel h6 { letter-spacing: 3px; font-weight: 600; }
