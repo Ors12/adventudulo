@@ -43,14 +43,17 @@ const NAV = [
 ];
 
 const LANGUAGES = [
-  ['hu', '🇭🇺 Magyar'],
-  ['en', '🇬🇧 English'],
-  ['de', '🇩🇪 Deutsch'],
-  ['fr', '🇫🇷 Français'],
-  ['es', '🇪🇸 Español'],
-  ['it', '🇮🇹 Italiano'],
-  ['ro', '🇷🇴 Română']
+  // [Google-nyelvkód, zászló fájl, megnevezés]
+  ['hu', 'hu', 'Magyar'],
+  ['en', 'gb', 'English'],
+  ['de', 'de', 'Deutsch'],
+  ['fr', 'fr', 'Français'],
+  ['es', 'es', 'Español'],
+  ['it', 'it', 'Italiano'],
+  ['ro', 'ro', 'Română']
 ];
+
+const flag = (file, label) => `<img src="/kepek/zaszlok/${file}.svg" alt="" class="lang-flag" width="24" height="16" aria-hidden="true">`;
 
 const escapeHtml = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -82,8 +85,8 @@ function navDropdown(item, current, idx) {
 function navbar(current) {
   const items = NAV.map((item, i) => (item.children ? navDropdown(item, current, i) : navLink(item, current)))
     .join('\n            ');
-  const langs = LANGUAGES.map(([code, label]) =>
-    `<li><button class="dropdown-item" type="button" data-lang="${code}">${label}</button></li>`).join('\n                  ');
+  const langs = LANGUAGES.map(([code, file, label]) =>
+    `<li><button class="dropdown-item d-flex align-items-center gap-2" type="button" data-lang="${code}" data-flag="${file}">${flag(file)}<span>${label}</span></button></li>`).join('\n                  ');
 
   return `<header class="ht-header sticky-top">
   <div class="container-fluid bg-dark px-0">
@@ -122,10 +125,10 @@ function navbar(current) {
             </ul>
             <div class="d-flex align-items-center gap-2 pb-3 pb-xl-0">
               <div class="dropdown">
-                <button class="btn btn-sm lang-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                  <i class="bi bi-translate me-1"></i>Nyelv
+                <button class="btn btn-sm lang-btn dropdown-toggle d-flex align-items-center" type="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" aria-label="Nyelv választása">
+                  <span class="lang-current notranslate" translate="no">${flag('hu')}<span class="lang-code">HU</span></span>
                 </button>
-                <ul class="dropdown-menu dropdown-menu-end">
+                <ul class="dropdown-menu dropdown-menu-start dropdown-menu-xl-end notranslate" translate="no">
                   ${langs}
                 </ul>
               </div>

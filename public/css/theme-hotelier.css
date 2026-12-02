@@ -674,3 +674,17 @@ section.hero-small {
     color: #fff;
 }
 .ht-carousel h6 { letter-spacing: 3px; font-weight: 600; }
+
+/* nyelvválasztó zászlók */
+.lang-flag {
+    width: 24px;
+    height: 16px;
+    object-fit: cover;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.15);
+    flex-shrink: 0;
+}
+.lang-current { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+.ht-navbar .dropdown-item .lang-flag { box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+.ht-navbar .dropdown-item.active-lang { font-weight: 600; color: var(--ht-primary); }
+.ht-navbar .dropdown-item.active-lang:hover { color: #fff; }

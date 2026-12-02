@@ -34,7 +34,28 @@ function changeLang(lang) {
 
 document.addEventListener('click', function (e) {
   const btn = e.target.closest('[data-lang]');
-  if (btn) changeLang(btn.dataset.lang);
+  if (btn) {
+    showCurrentLang(btn.dataset.lang);
+    changeLang(btn.dataset.lang);
+  }
+});
+
+// A nyelvválasztó gombon a kiválasztott nyelv zászlója látszik
+function showCurrentLang(lang) {
+  const item = document.querySelector('[data-lang="' + lang + '"]');
+  const current = document.querySelector('.lang-current');
+  if (!item || !current) return;
+  current.querySelector('.lang-flag').src = '/kepek/zaszlok/' + item.dataset.flag + '.svg';
+  current.querySelector('.lang-code').textContent = lang.toUpperCase();
+  document.querySelectorAll('[data-lang]').forEach(function (el) {
+    el.classList.toggle('active-lang', el === item);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  // a Google fordító sütije pl. "/hu/en" – ebből olvassuk vissza az aktív nyelvet
+  const m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]*\/([^;]+)/);
+  showCurrentLang(m ? decodeURIComponent(m[1]) : 'hu');
 });
 
 /* ---------- Görgetéses animációk (.reveal, .reveal-left/right/zoom, .sport-item) ---------- */
