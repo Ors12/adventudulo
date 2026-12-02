@@ -1,0 +1,176 @@
+<!--
+title: Balaton Kupa 2026
+-->
+
+<style>
+        .countdown-box {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .badge-teams {
+            font-size: 1.2rem;
+            padding: 10px 20px;
+        }
+    </style>
+
+<!-- HERO -->
+<section class="hero text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Balaton Kupa 2026</h1>
+        <p class="lead">2026. május 22–25. | Pünkösdi hosszú hétvége</p>
+
+        <div class="countdown-box mt-4" id="countdown"></div>
+
+        <a href="/kapcsolat" class="btn btn-highlight btn-lg mt-4">
+            Jelentkezem a Kupára
+        </a>
+    </div>
+</section>
+
+<!-- BEVEZETŐ -->
+<section class="py-5 text-center">
+    <div class="container">
+        <p class="lead">
+            2026-ban hagyományteremtő szándékkal megrendezzük a Balaton Kupát.
+        </p>
+
+        <p>
+            A kupa három versenyszámból áll:
+            <strong>műveltségi kvíz, asztalitenisz és röplabda.</strong>
+        </p>
+
+        <span class="badge bg-success badge-teams mt-3">
+            Maximum 16 csapat nevezhet
+        </span>
+
+        <p class="mt-4">
+            Minimum 6 – maximum 8 fős csapatok nevezhetnek.
+            Várjuk gyülekezeti, baráti és családi csapatok jelentkezését.
+        </p>
+
+        <p>
+            Szállást és napi háromszori étkezést biztosítunk kedvezményes áron.
+        </p>
+    </div>
+</section>
+
+<!-- VERSENYSZÁMOK -->
+<section class="py-5 bg-light text-center">
+    <div class="container">
+        <h2 class="section-title mb-4">Versenyszámok</h2>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card p-4 border-0 shadow-sm rounded-4">
+                    <h4>🧠 Műveltségi Kvíz</h4>
+                    <p>Tudás, stratégia és csapatmunka.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card p-4 border-0 shadow-sm rounded-4">
+                    <h4>🏓 Asztalitenisz</h4>
+                    <p>Gyorsaság és koncentráció.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card p-4 border-0 shadow-sm rounded-4">
+                    <h4>🏐 Röplabda</h4>
+                    <p>Közösségi sport és lendület.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROGRAMTERV -->
+<section class="py-5">
+<div class="container">
+<h2 class="section-title text-center mb-5">Részletes Programterv</h2>
+
+<h5>Péntek</h5>
+<p>
+Érkezés lehetséges péntek este vagy szombat délelőtt.
+A pénteken érkezők számára a péntek vacsora az első étkezés.
+</p>
+
+<h5 class="mt-4">Szombat</h5>
+<ul>
+<li>11:00 – Csoportos beszélgetés, ismerkedés</li>
+<li>13:00 – Ebéd</li>
+<li>15:00–17:00 – 1. forduló: műveltségi vetélkedő</li>
+<li>18:00 – Vacsora</li>
+<li>20:00–23:59 – 2. forduló: asztalitenisz</li>
+<li>20:00–23:59 – Teaház (párhuzamos program)</li>
+</ul>
+
+<h5 class="mt-4">Vasárnap</h5>
+<ul>
+<li>08:00 – Reggeli</li>
+<li>10:00–19:00 – 3. forduló: röplabda</li>
+<li>13:00 – Ebéd</li>
+<li>19:00 – Vacsora</li>
+</ul>
+
+<h5 class="mt-4">Hétfő</h5>
+<ul>
+<li>08:00 – Reggeli</li>
+<li>10:00 – Röplabda és asztalitenisz döntők</li>
+<li>12:00 – Eredményhirdetés</li>
+<li>13:00 – Ebéd</li>
+</ul>
+
+</div>
+</section>
+
+<!-- DÍJAZÁS -->
+<section class="py-5 bg-light text-center">
+    <div class="container">
+        <h2 class="section-title mb-4">Díjazás</h2>
+
+        <p class="lead">
+            Kupák, oklevelek és meglepetés ajándékok
+            a dobogós csapatok számára.
+        </p>
+
+        <p>
+            A legfontosabb díj azonban a közösségi élmény
+            és az együtt átélt balatoni hétvége.
+        </p>
+    </div>
+</section>
+
+<!-- ZÁRÓ CTA -->
+<section class="py-5 text-center bg-dark text-white">
+    <div class="container">
+        <h2>Ne maradj le!</h2>
+        <p class="mt-3">Csak 16 csapat nevezhet a 2026-os Balaton Kupára.</p>
+
+        <a href="/kapcsolat" class="btn btn-highlight btn-lg mt-3">
+            Csapat nevezése
+        </a>
+    </div>
+</section>
+
+<script>
+const eventDate = new Date("May 22, 2026 00:00:00").getTime();
+const countdownElement = document.getElementById("countdown");
+
+const interval = setInterval(function() {
+    const now = new Date().getTime();
+    const distance = eventDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+    countdownElement.innerHTML =
+        "Kezdésig: " + days + " nap " + hours + " óra " + minutes + " perc";
+
+    if (distance < 0) {
+        clearInterval(interval);
+        countdownElement.innerHTML = "A Balaton Kupa elkezdődött!";
+    }
+}, 1000);
+</script>

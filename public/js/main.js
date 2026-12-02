@@ -1,0 +1,106 @@
+/* =========================================================
+   Advent Üdülő – közös szkriptek (minden oldalon betöltődik)
+   ========================================================= */
+
+/* ---------- Google fordító ---------- */
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'hu',
+    includedLanguages: 'en,de,fr,es,it,ro,sk,pl,nl,sv,no,fi,cs,hr,sl,pt,el,tr,ru,uk,ja,ko,zh-CN,ar'
+  }, 'google_translate_element');
+}
+
+function changeLang(lang) {
+  // magyar: fordítás törlése
+  if (lang === 'hu') {
+    document.cookie = 'googtrans=;path=/;domain=' + location.hostname + ';expires=Thu, 01 Jan 1970 00:00:00 GMT';
+    document.cookie = 'googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT';
+    location.reload();
+    return;
+  }
+  // más nyelv: a rejtett Google-választó beállítása, ha már betöltődött
+  let tries = 0;
+  const timer = setInterval(function () {
+    const select = document.querySelector('.goog-te-combo');
+    if (select) {
+      select.value = lang;
+      select.dispatchEvent(new Event('change'));
+      clearInterval(timer);
+    } else if (++tries > 40) {
+      clearInterval(timer);
+    }
+  }, 300);
+}
+
+document.addEventListener('click', function (e) {
+  const btn = e.target.closest('[data-lang]');
+  if (btn) changeLang(btn.dataset.lang);
+});
+
+/* ---------- Görgetéses animációk (.reveal, .reveal-left/right/zoom, .sport-item) ---------- */
+function reveal() {
+  const limit = window.innerHeight - 120;
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-zoom').forEach(function (el) {
+    if (el.getBoundingClientRect().top < limit) el.classList.add('active');
+  });
+
+  document.querySelectorAll('.sport-item:not(.visible)').forEach(function (card, i) {
+    if (card.getBoundingClientRect().top < window.innerHeight - 100) {
+      setTimeout(function () { card.classList.add('visible'); }, i * 150);
+    }
+  });
+}
+window.addEventListener('scroll', reveal, { passive: true });
+window.addEventListener('load', reveal);
+document.addEventListener('DOMContentLoaded', reveal);
+
+/* ---------- Navbar árnyék görgetéskor ---------- */
+document.addEventListener('scroll', function () {
+  const nav = document.querySelector('.navbar');
+  if (nav) nav.classList.toggle('navbar-scrolled', window.scrollY > 30);
+}, { passive: true });
+
+/* ---------- Kapcsolati űrlap → POST /api/contact ---------- */
+document.addEventListener('DOMContentLoaded', function () {
+  const form = document.getElementById('contactForm');
+  if (!form) return;
+
+  const alertBox = document.getElementById('contactAlert');
+  const button = form.querySelector('button[type="submit"]');
+  const spinner = button.querySelector('.spinner-border');
+
+  function showAlert(type, text) {
+    alertBox.className = 'alert alert-' + type;
+    alertBox.textContent = text;
+  }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    form.classList.add('was-validated');
+    if (!form.checkValidity()) return;
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.privacy = form.privacy.checked;
+
+    button.disabled = true;
+    spinner.classList.remove('d-none');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const json = await res.json().catch(function () { return {}; });
+      if (!res.ok) throw new Error(json.error || 'Hiba történt a küldés során.');
+
+      showAlert('success', 'Köszönjük az üzenetet! Hamarosan válaszolunk.');
+      form.reset();
+      form.classList.remove('was-validated');
+    } catch (err) {
+      showAlert('danger', err.message || 'Nem sikerült elküldeni az üzenetet. Kérjük, próbáld újra, vagy írj e-mailt.');
+    } finally {
+      button.disabled = false;
+      spinner.classList.add('d-none');
+    }
+  });
+});

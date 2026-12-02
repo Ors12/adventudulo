@@ -1,0 +1,550 @@
+<!--
+title: Galéria
+-->
+
+<style>
+
+.gallery-container{
+max-width:1200px;
+margin:80px auto;
+padding:20px;
+}
+
+.gallery-title{
+text-align:center;
+margin-bottom:40px;
+}
+
+.gallery-filters{
+text-align:center;
+margin-bottom:30px;
+}
+
+.gallery-filters button{
+padding:10px 20px;
+margin:5px;
+border:none;
+background:#eee;
+border-radius:6px;
+cursor:pointer;
+font-weight:600;
+}
+
+.gallery-filters button.active{
+background:#0b5ed7;
+color:white;
+}
+
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.gallery-item{
+cursor:pointer;
+overflow:hidden;
+border-radius:10px;
+display:none;
+}
+
+.gallery-item img{
+width:100%;
+height:220px;
+object-fit:cover;
+transition:0.3s;
+}
+
+.gallery-item:hover img{
+transform:scale(1.08);
+}
+
+.gallery-more{
+text-align:center;
+margin-top:40px;
+}
+
+.gallery-more button{
+padding:12px 28px;
+font-size:16px;
+border:none;
+background:#0b5ed7;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+.gallery-more button:hover{
+background:#0947a8;
+}
+
+/* LIGHTBOX */
+
+.lightbox{
+display:none;
+position:fixed;
+z-index:9999;
+left:0;
+top:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+align-items:center;
+justify-content:center;
+flex-direction:column;
+}
+
+.lightbox img{
+max-width:90%;
+max-height:80%;
+}
+
+.lightbox-nav{
+margin-top:20px;
+}
+
+.lightbox-nav button{
+padding:10px 18px;
+margin:5px;
+font-size:20px;
+border:none;
+background:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+</style>
+
+<main>
+<section class="gallery-container">
+
+
+
+<div class="gallery-filters">
+
+<button class="active" onclick="filterGallery('all')">Összes</button>
+<button onclick="filterGallery('szallas')">Szállás</button>
+<button onclick="filterGallery('udulo')">Üdülő</button>
+<button onclick="filterGallery('program')">Programok</button>
+<button onclick="filterGallery('balaton')">Balaton</button>
+<button onclick="filterGallery('tabor')">Táborok</button>
+<button onclick="filterGallery('etel')">Ételek</button>
+
+</div>
+
+
+<div id="gallery" class="gallery-grid">
+
+<div class="gallery-item" data-category="szallas">
+<img src="/kepek/halasz_vip.jpg" onclick="openLightbox(this)">
+<p class="gallery-title">Halász villa VIP szoba</p>
+</div>
+
+<div class="gallery-item" data-category="szallas">
+<img src="/kepek/halasz_4agy.jpg" onclick="openLightbox(this)">
+<p class="gallery-title">Halász villa 4 ágyas szoba</p>
+</div>
+
+<div class="gallery-item" data-category="szallas">
+<img src="/kepek/furdos_fahaz.jpg" onclick="openLightbox(this)">
+<p class="gallery-title">Fürdős faház</p>
+</div>
+
+<div class="gallery-item" data-category="szallas">
+<img src="/kepek/lenk_szoba.jpg" onclick="openLightbox(this)">
+<p class="gallery-title">Lenk villa szoba</p>
+</div>
+
+<div class="gallery-item" data-category="udulo">
+<img src="/kepek/furdosfahaz.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="udulo">
+<img src="/kepek/szallas1.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="udulo">
+<img src="/kepek/halasz.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="udulo">
+<img src="/kepek/lenk.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="udulo">
+<img src="/kepek/parkolo.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="udulo">
+<img src="/kepek/kapolna.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="udulo">
+<img src="/kepek/garazs.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="udulo">
+<img src="/kepek/udvar.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="balaton">
+<img src="/kepek/naplemente.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="balaton">
+<img src="/kepek/viz.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="balaton">
+<img src="/kepek/teli.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="balaton">
+<img src="/kepek/havas.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="program">
+<img src="/kepek/kerekpar1.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="program">
+<img src="/kepek/csapat.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="program">
+<img src="/kepek/bicok.jpeg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="program">
+<img src="/kepek/badacsony.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="program">
+<img src="/kepek/bicosok.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="program">
+<img src="/kepek/kirandulas.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="tabor">
+<img src="/kepek/ropizes.jpg" onclick="openLightbox(this)">
+</div>
+
+
+<div class="gallery-item" data-category="balaton">
+<img src="/kepek/balcsi.jpg" onclick="openLightbox(this)">
+</div>
+
+
+<div class="gallery-item" data-category="tabor">
+<img src="/kepek/ifitabor.jpeg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="tabor">
+<img src="/kepek/bli.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="tabor">
+<img src="/kepek/gabor.jpeg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="tabor">
+<img src="/kepek/kerekpar.jpeg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="tabor">
+<img src="/kepek/ifitabor.jpeg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="tabor">
+<img src="/kepek/ifitabor1.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="tabor">
+<img src="/kepek/ifitabor2.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="tabor">
+<img src="/kepek/ifitabor3.jpeg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="tabor">
+<img src="/kepek/ifitabor4.jpeg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="tabor">
+<img src="/kepek/bli1.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="tabor">
+<img src="/kepek/adra.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="etel">
+<img src="/kepek/etelek.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="etel">
+<img src="/kepek/etel.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="etel">
+<img src="/kepek/kremek.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="etel">
+<img src="/kepek/kaja.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="etel">
+<img src="/kepek/kajak.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="etel">
+<img src="/kepek/vacsi.jpg" onclick="openLightbox(this)">
+</div>
+
+<div class="gallery-item" data-category="etel">
+<img src="/kepek/reggeli.jpg" onclick="openLightbox(this)">
+</div>
+
+
+</div>
+
+
+<div class="gallery-more">
+<button onclick="loadMore()">További képek</button>
+</div>
+
+</section>
+
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+
+<img id="lightbox-img" onclick="event.stopPropagation()">
+
+<div class="lightbox-nav">
+
+<button onclick="prevImage()">❮</button>
+<button onclick="nextImage()">❯</button>
+<button onclick="closeLightbox()">✕</button>
+
+</div>
+
+</div>
+
+</main>
+<script>
+
+let currentIndex = 0;
+let visibleImages = [];
+let itemsToShow = 8;
+
+/* látható képek frissítése */
+function updateVisibleImages(){
+
+visibleImages = Array.from(
+document.querySelectorAll(".gallery-item")
+).filter(item => item.style.display !== "none")
+.map(item => item.querySelector("img"));
+
+}
+
+/* első betöltés */
+function loadGallery(){
+
+let items = document.querySelectorAll(".gallery-item");
+
+items.forEach((item,index)=>{
+
+if(index < itemsToShow){
+item.style.display="block";
+}else{
+item.style.display="none";
+}
+
+});
+
+document.querySelector(".gallery-more").style.display="block";
+
+updateVisibleImages();
+
+}
+
+/* további képek */
+function loadMore(){
+
+let items = document.querySelectorAll(".gallery-item");
+
+itemsToShow += 8;
+
+items.forEach((item,index)=>{
+
+if(index < itemsToShow){
+item.style.display="block";
+}
+
+});
+
+updateVisibleImages();
+
+if(itemsToShow >= items.length){
+document.querySelector(".gallery-more").style.display="none";
+}
+
+}
+
+/* kategória szűrés */
+function filterGallery(category){
+
+let items = document.querySelectorAll(".gallery-item");
+
+if(category === "all"){
+
+itemsToShow = 8;
+loadGallery();
+return;
+
+}
+
+items.forEach(item=>{
+
+if(item.dataset.category === category){
+item.style.display="block";
+}else{
+item.style.display="none";
+}
+
+});
+
+document.querySelector(".gallery-more").style.display="none";
+
+updateVisibleImages();
+
+}
+
+/* lightbox */
+function openLightbox(img){
+
+updateVisibleImages();
+
+currentIndex = visibleImages.indexOf(img);
+
+document.getElementById("lightbox").style.display="flex";
+document.getElementById("lightbox-img").src = img.src;
+
+}
+
+function nextImage(){
+
+currentIndex++;
+
+if(currentIndex >= visibleImages.length){
+currentIndex = 0;
+}
+
+document.getElementById("lightbox-img").src =
+visibleImages[currentIndex].src;
+
+}
+
+function prevImage(){
+
+currentIndex--;
+
+if(currentIndex < 0){
+currentIndex = visibleImages.length-1;
+}
+
+document.getElementById("lightbox-img").src =
+visibleImages[currentIndex].src;
+
+}
+
+function closeLightbox(){
+document.getElementById("lightbox").style.display="none";
+}
+
+/* billentyűzet vezérlés */
+document.addEventListener("keydown", function(e){
+
+const lightbox = document.getElementById("lightbox");
+
+if(lightbox.style.display === "flex"){
+
+if(e.key === "ArrowRight"){
+nextImage();
+}
+
+if(e.key === "ArrowLeft"){
+prevImage();
+}
+
+if(e.key === "Escape"){
+closeLightbox();
+}
+
+}
+
+});
+
+/* oldal betöltés */
+window.onload = loadGallery;
+
+</script>
+
+<script>
+
+function animateGallery(){
+
+const images = document.querySelectorAll(".gallery-item");
+
+images.forEach((img,index)=>{
+
+img.classList.remove("show");
+
+setTimeout(()=>{
+
+img.classList.add("show");
+
+}, index * 80);
+
+});
+
+}
+
+
+/* OLDAL BETÖLTÉS */
+
+window.addEventListener("load", animateGallery);
+
+
+/* KATEGÓRIA VÁLTÁS */
+
+document.querySelectorAll(".gallery-filter button").forEach(btn => {
+
+btn.addEventListener("click", () => {
+
+setTimeout(animateGallery,100);
+
+});
+
+});
+
+
+/* TOVÁBBI KÉPEK GOMB */
+
+const loadMoreBtn = document.getElementById("loadMore");
+
+if(loadMoreBtn){
+
+loadMoreBtn.addEventListener("click", () => {
+
+setTimeout(animateGallery,100);
+
+});
+
+}
+
+</script>

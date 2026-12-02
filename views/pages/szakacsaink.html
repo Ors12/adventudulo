@@ -1,0 +1,110 @@
+<!--
+title: Szakácsaink
+-->
+
+<style>   
+    .profile-box { display:flex; gap:40px; align-items:center; flex-wrap:wrap; }
+.profile-image img {
+    width:260px; border-radius:14px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+.profile-text { flex:1; }
+.profile-text h2 { margin-top:0; color:#0b3c5d; }
+.profile-text p { line-height:1.7; margin-bottom:18px; }
+.signature { margin-top:30px; font-weight:bold; font-size:18px; color:#0b3c5d; }
+@media (max-width:768px){
+    .profile-box{ flex-direction:column; text-align:center; }
+    .profile-image img{ width:200px; }
+}
+
+/* ===== CHEF SECTION ===== */
+
+.chefs-wrapper {
+    max-width: 1100px;
+    margin: 60px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.chef-card {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+}
+
+.chef-image img {
+    width: 220px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.chef-text {
+    flex: 1;
+}
+
+.chef-text h3 {
+    margin-top: 0;
+    color: #0b3c5d;
+}
+
+.chef-text p {
+    line-height: 1.6;
+}
+
+/* MOBIL */
+
+@media (max-width: 768px) {
+    .chef-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .chef-image img {
+        width: 200px;
+    }
+}
+
+</style>
+
+<section class="welcome-hero">
+<h1>Chéf</h1>
+</section>
+
+<div class="chefs-wrapper">
+
+    <div class="chef-card">
+        <div class="chef-image">
+            <img src="/kepek/kati.jpg" alt="Chef 1">
+        </div>
+        <div class="chef-text">
+            <h3>Szökrönyös Katalin</h3>
+            <p>Szökrönyös Katalin vagyok, táplálkozási tanácsadó, szakács és vegán séf.
+            <p>
+                Férjemmel és két kamasz fiammal élek egy kedves kis pest megyei településen.
+            </p>
+            <p>
+                Zalai lányként a Balaton közelsége ismerős és otthonos közeg számomra, a főzés pedig szenvedélyem és az egyik szeretetnyelvem is egyben. Szívvel-lélekkel készítek ételeket az Advent Üdülőben is, ahova sok gyerekkori emlék köt. A legnagyobb öröm számomra, amikor az elkészített ételekkel a vendégek megelégedését és egészségét szolgálhatom.
+
+            </p>
+            <p>
+                Ebben a szezonban több turnusban is találkozhattok velem és a szuper konyhai csapattal!
+            </p>
+        </div>
+    </div>
+
+    <div class="chef-card">
+        <div class="chef-image">
+            <img src="/kepek/fanni.jpg" alt="Chef 2">
+        </div>
+        <div class="chef-text">
+            <h3>Rácz Fanni</h3>
+            <p>Rácz Fanni vagyok. Először 13 évesen álltam a tűzhely mellé, azzal a szándékkal, hogy meglepjem szüleimet, örömet okozzak nekik. Az első próbálkozásokból hamar szenvedély lett, három év múlva – és onnantól kezdve napjainkig – már nagyobb közönségnek is főztem cserkésztáborokban és egyéb közösségi programokon. Annyira az étkezés és étkeztetés körül forgott az életem, hogy végül dietetikusként végeztem a Debreceni Egyetemen. A szakma tudást, rendszert és mélységet adott a szenvedélyem mellé: hogyan lehet egyszerre finomat, táplálót és tudatosat készíteni, mindezt a legmagasabb szintű élelmiszerbiztonság mellett. Ettől függetlenül az elmúlt 17 év főzési tapasztalata alatt a kezdeti célom mit sem változott: az ételekkel örömet szeretnék szerezni.</p>
+        </div>
+    </div>
+
+</div>

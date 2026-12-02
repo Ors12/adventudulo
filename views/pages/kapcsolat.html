@@ -1,0 +1,122 @@
+<!--
+title: Kapcsolat
+-->
+
+<!-- HERO -->
+<section class="hero text-center">
+    <div class="container">
+        <h1 class="display-5 fw-bold">Kapcsolat / Contact Us</h1>
+    </div>
+</section>
+
+<section class="py-5">
+<div class="container">
+
+<div class="row g-5">
+
+<!-- BAL OLDAL: ELÉRHETŐSÉGEK -->
+<div class="col-lg-6">
+
+<h4>Megközelítés</h4>
+<p>
+Megközelíthető a régi 7-es út 134-es km-énél jobbra 100 m-re,
+vagy a MÁV Balatonlelle-felső megállóhelynél leszállva,
+300 méterre Budapest irányában.
+</p>
+
+<hr>
+
+<p><strong>Cím:</strong><br>
+8636 Balatonlelle, Határ u. 3.</p>
+
+<p><strong>E-mail:</strong><br>
+adventudulo@adventista.hu</p>
+
+<p><strong>For English and German speakers:</strong><br>
+rzsolt1970@gmail.com<br>
+WhatsApp: +36 30 668 6508
+</p>
+
+<p><strong>Intézményvezető:</strong><br>
+Rajki Ildikó<br>
+Tel.: +36 30 595-9610
+</p>
+
+<p><strong>OTP Bank számlaszám:</strong><br>
+11742331-23004964<br>
+(Életpont Nonprofit Kft.)
+</p>
+
+</div>
+
+<!-- JOBB OLDAL: ŰRLAP -->
+<div class="col-lg-6">
+
+<h4>Kapcsolatfelvétel</h4>
+
+<form id="contactForm" class="needs-validation" novalidate>
+    <div class="form-floating mb-3">
+        <input type="text" class="form-control" id="cf-name" name="name" placeholder="Név" maxlength="100" required>
+        <label for="cf-name">Név *</label>
+        <div class="invalid-feedback">Kérjük, add meg a neved.</div>
+    </div>
+
+    <div class="form-floating mb-3">
+        <input type="email" class="form-control" id="cf-email" name="email" placeholder="E-mail cím" maxlength="150" required>
+        <label for="cf-email">E-mail cím *</label>
+        <div class="invalid-feedback">Kérjük, érvényes e-mail címet adj meg.</div>
+    </div>
+
+    <div class="form-floating mb-3">
+        <input type="tel" class="form-control" id="cf-phone" name="phone" placeholder="Telefonszám" maxlength="30">
+        <label for="cf-phone">Telefonszám</label>
+    </div>
+
+    <div class="form-floating mb-3">
+        <select class="form-select" id="cf-topic" name="topic">
+            <option value="altalanos" selected>Általános kérdés</option>
+            <option value="foglalas">Foglalás, szállás</option>
+            <option value="csoport">Csoportos / gyülekezeti tábor</option>
+            <option value="munka">Munkalehetőség</option>
+        </select>
+        <label for="cf-topic">Téma</label>
+    </div>
+
+    <div class="form-floating mb-3">
+        <textarea class="form-control" id="cf-message" name="message" placeholder="Üzenet" style="height: 150px" minlength="10" maxlength="2000" required></textarea>
+        <label for="cf-message">Üzenet *</label>
+        <div class="invalid-feedback">Az üzenet legalább 10 karakter legyen.</div>
+    </div>
+
+    <!-- spam-csapda: embernek láthatatlan mező -->
+    <input type="text" name="website" class="d-none" tabindex="-1" autocomplete="off">
+
+    <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" id="cf-privacy" name="privacy" required>
+        <label class="form-check-label" for="cf-privacy">
+            Elolvastam az <a href="/file/adatkezelesi_tajekoztato_bibliataborok.hu_.pdf" target="_blank" rel="noopener">adatkezelési tájékoztatót</a>. *
+        </label>
+        <div class="invalid-feedback">Az elküldéshez el kell fogadnod.</div>
+    </div>
+
+    <div id="contactAlert" class="alert d-none" role="alert"></div>
+
+    <button type="submit" class="btn btn-highlight w-100">
+        <span class="spinner-border spinner-border-sm me-2 d-none" aria-hidden="true"></span>
+        Üzenet küldése
+    </button>
+</form>
+
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- GOOGLE TÉRKÉP -->
+<section>
+<iframe
+    src="https://www.google.com/maps?q=8636%20Balatonszemes%20Hat%C3%A1r%20u.%203.&output=embed"
+    width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy">
+</iframe>
+</section>

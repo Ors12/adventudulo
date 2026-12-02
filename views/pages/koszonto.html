@@ -1,0 +1,90 @@
+<!--
+title: Köszöntő
+-->
+
+<style>   
+    .profile-box { display:flex; gap:40px; align-items:center; flex-wrap:wrap; }
+.profile-image img {
+    width:260px; border-radius:14px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+.profile-text { flex:1; }
+.profile-text h2 { margin-top:0; color:#0b3c5d; }
+.profile-text p { line-height:1.7; margin-bottom:18px; }
+.signature { margin-top:30px; font-weight:bold; font-size:18px; color:#0b3c5d; }
+@media (max-width:768px){
+    .profile-box{ flex-direction:column; text-align:center; }
+    .profile-image img{ width:200px; }
+}
+.blog-hero {
+    position: relative;
+    background: url("/kepek/61cxjNR6xkS.jpg") center/cover no-repeat;
+    padding: 120px 20px;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+/* Halványító réteg */
+
+.blog-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45); /* halványítás erőssége */
+}
+
+/* Szöveg mindig felül legyen */
+
+.blog-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+</style>
+
+<section class="hero text-center">
+    <div class="blog-hero-content">
+        <h1>Köszöntő</h1>
+        <p>Szeretettel köszöntelek oldalunkon!</p>
+    </div>
+</section>
+
+<section class="welcome-container">
+<div class="profile-box">
+
+<div class="profile-image">
+<img src="/kepek/ildiko.jpg" alt="Rajki Ildikó">
+</div>
+
+<div class="profile-text">
+
+<h2>Rajki Ildikó</h2>
+<p><strong>Hetednapi Adventista Egyház Üdülő és Konferenciaközpont</strong><br>
+intézményvezető</p>
+
+<p>
+Számomra a vendéglátás nem csupán munka, hanem hivatás és örömforrás. Mindig is fontos volt, hogy aki otthonomba érkezik valóban jól érezze magát – ezt a szemléletet az üdülőben is gyakorlom. Hiszem, hogy a gondosan elkészített ételek, a figyelmes kiszolgálás, a rendezett környezet, a kedvesség és az őszinte törődés együtt teremtik meg azt a légkört, ahol a vendég igazán kikapcsolódhat.
+</p>
+
+<p>
+Kiemelten fontos számomra a közös élmények megteremtése is. Szeretek szervezni, közösséget építeni, és teret adni a pihenésnek, a feltöltődésnek, a nyugodt beszélgetéseknek.
+</p>
+
+<p>
+Családunkra és rám egyaránt jellemző, hogy minden korosztállyal könnyen megtaláljuk a közös hangot. Különös figyelmet fordítok a gyerekekre és a fiatalokra – számomra öröm látni, amikor felszabadultan játszanak, nevetnek, és élményekkel gazdagodnak.
+</p>
+
+<p>
+Szeretek beszélgetni, történeteket hallgatni és megosztani, és mindent megteszek azért, hogy vendégeim ne csupán látogatók legyenek, hanem egy kicsit hazatérjenek hozzánk.
+</p>
+
+<p>
+Várok mindenkit szeretettel személyesen is Üdülőnkben!
+</p>
+
+<div class="signature">Rajki Ildikó</div>
+
+</div>
+</div>
+</section>
